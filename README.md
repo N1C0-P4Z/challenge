@@ -4,7 +4,23 @@ Aplicación full-stack de gestión de contactos con NestJS + Prisma + PostgreSQL
 
 ---
 
-## 🚀 COMIENZA EN 3 PASOS
+## 🚀 COMIENZA EN 5 PASOS
+
+### Paso 0: Instala las Dependencias (⚠️ IMPORTANTE - Solo si borraste node_modules)
+
+```bash
+cd /home/nicolas/Documentos/Local/challenge
+
+# Backend
+cd backend
+npm install
+cd ..
+
+# Frontend
+cd frontend
+npm install
+cd ..
+```
 
 ### Paso 1: Levanta PostgreSQL con Docker
 
@@ -13,7 +29,20 @@ cd /home/nicolas/Documentos/Local/challenge
 docker-compose up -d
 ```
 
-### Paso 2: Inicia Backend (Terminal 1)
+### Paso 2: Configura las variables de entorno del Backend
+
+```bash
+cd /home/nicolas/Documentos/Local/challenge/backend
+
+# Crear archivo .env si no existe
+echo "DATABASE_URL=postgresql://test:test@localhost:5432/test" > .env
+
+# Ejecutar migrations y seeder
+npx prisma migrate dev --name init
+npx prisma db seed
+```
+
+### Paso 3: Inicia Backend (Terminal 1)
 
 ```bash
 cd /home/nicolas/Documentos/Local/challenge/backend
@@ -22,7 +51,16 @@ npm run start:dev
 
 Verás: `🚀 Application is running on: http://localhost:3001`
 
-### Paso 3: Inicia Frontend (Terminal 2)
+### Paso 4: Configura las variables de entorno del Frontend
+
+```bash
+cd /home/nicolas/Documentos/Local/challenge/frontend
+
+# Crear archivo .env.local
+echo "NEXT_PUBLIC_API_URL=http://localhost:3001/api" > .env.local
+```
+
+### Paso 5: Inicia Frontend (Terminal 2)
 
 ```bash
 cd /home/nicolas/Documentos/Local/challenge/frontend
